@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free OpenClaw VPS Security Preflight - TinyOps Studio</title>
+<meta name="description" content="Check 12 OpenClaw VPS exposure, access, secret, service, and recovery controls. Get a private, downloadable remediation list with no signup.">
+<link rel="canonical" href="https://tinyopsstudio.com/openclaw-vps-security-preflight">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="OpenClaw VPS Security Preflight">
+<meta property="og:description" content="A free 12-point exposure and operations check for one OpenClaw Gateway on a Linux VPS.">
+<meta property="og:image" content="https://tinyopsstudio.com/assets/operations-workbench-hero-v2.jpg">
+<link rel="icon" href="assets/tinyops-logo-mark-v4.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/openclaw-vps-security-preflight.css">
+<script src="assets/openclaw-vps-security-preflight.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"OpenClaw VPS Security Preflight","applicationCategory":"SecurityApplication","operatingSystem":"Any","description":"A free 12-point exposure and operations check for one OpenClaw Gateway on a Linux VPS.","url":"https://tinyopsstudio.com/openclaw-vps-security-preflight","image":"https://tinyopsstudio.com/assets/operations-workbench-hero-v2.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"TinyOps Studio","url":"https://tinyopsstudio.com"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="https://tinyopsstudio.com/"><img class="brand-logo" src="assets/tinyops-logo-mark-v4.png" alt="" width="36" height="36"><span><strong>TinyOps Studio</strong><small>automation fixes that ship</small></span></a>
+    <div class="nav-links">
+      <a href="https://tinyopsstudio.com/services">Services</a>
+      <a href="https://tinyopsstudio.com/product">Product</a>
+      <a href="https://tinyopsstudio.com/work">Work</a>
+      <a href="https://tinyopsstudio.com/support">Support</a>
+      <a class="nav-cta" href="https://tinyopsstudio.com/start">Start</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="preflight-intro" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Free private checklist</p>
+      <h1 id="page-title">OpenClaw VPS security preflight</h1>
+      <p>Check one Gateway before you connect real accounts or data. Your answers stay in this browser; nothing is submitted or stored.</p>
+      <div class="preflight-facts" aria-label="Tool facts">
+        <span>12 controls</span>
+        <span>No signup</span>
+        <span>Downloadable result</span>
+      </div>
+    </div>
+    <img src="assets/operations-workbench-hero-v2.jpg" alt="Operational workbench with workflow records and status controls" loading="eager" decoding="async" fetchpriority="high">
+  </section>
+
+  <div class="preflight-workbench">
+    <form id="openclaw-preflight-form" class="preflight-form" autocomplete="off">
+      <p class="form-note">Mark a control only after verifying it on the host. This page accepts no private values.</p>
+
+      <fieldset>
+        <legend><span>01</span> Network exposure</legend>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Gateway binds to loopback" data-critical="true" data-remediation="Set gateway.bind to loopback. Use an SSH tunnel or Tailscale Serve instead of a public listener.">
+          <span><strong>Gateway binds to loopback</strong><small><code>gateway.bind</code> is <code>loopback</code>; the service is not listening on a public interface.</small></span>
+          <b>Critical</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Gateway authentication is enabled" data-critical="true" data-remediation="Enable token or another approved authentication mode. Generate a unique secret and keep it outside shared documents.">
+          <span><strong>Gateway authentication is enabled</strong><small>A long, unique token or another approved secure auth mode protects the control plane.</small></span>
+          <b>Critical</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Port 18789 is not public" data-critical="true" data-remediation="Remove public firewall, router, reverse-proxy, or cloud security-group access to TCP 18789.">
+          <span><strong>Port 18789 is not public</strong><small>An external network check confirms the default Gateway port is not internet-accessible.</small></span>
+          <b>Critical</b>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>02</span> Accounts and tools</legend>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Inbound senders are paired or allowlisted" data-critical="true" data-remediation="Use pairing or a narrow sender allowlist. Disable open direct-message and group policies.">
+          <span><strong>Inbound senders are paired or allowlisted</strong><small>Direct messages are restricted and groups require mentions or remain disabled.</small></span>
+          <b>Critical</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Tools match the written use case" data-remediation="Disable elevated, shell, filesystem, browser, and network tools that the documented workflow does not require.">
+          <span><strong>Tools match the written use case</strong><small>Unneeded elevated, shell, filesystem, browser, and network capabilities are off.</small></span>
+          <b>High</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Browser state is isolated" data-remediation="Use a dedicated agent browser profile with no personal sessions, sync, or password-manager data, or keep browser control disabled.">
+          <span><strong>Browser state is isolated</strong><small>Browser control is disabled or uses a dedicated profile with no personal signed-in sessions.</small></span>
+          <b>High</b>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>03</span> Secrets and host</legend>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Secrets are stored outside shared files" data-critical="true" data-remediation="Move Gateway, provider, channel, and webhook credentials to a password or secret manager or a restricted environment file.">
+          <span><strong>Secrets are stored outside shared files</strong><small>No actual credential appears in documentation, source control, screenshots, chat, or support tickets.</small></span>
+          <b>Critical</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="OpenClaw runs as a non-root user" data-remediation="Run OpenClaw under a named non-root account. Restrict its state and credential files to that account.">
+          <span><strong>OpenClaw runs as a non-root user</strong><small>A named service account owns the process and private state; direct root operation is avoided.</small></span>
+          <b>High</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="The host is patched and firewalled" data-remediation="Apply operating-system security updates, review listening ports, and allow only the minimum required inbound traffic.">
+          <span><strong>The host is patched and firewalled</strong><small>Security updates are current and inbound rules match the approved access design.</small></span>
+          <b>High</b>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>04</span> Service and recovery</legend>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="The Gateway is supervised and RPC-healthy" data-remediation="Install the managed daemon, verify supervised startup, and require an RPC-successful status check rather than only an open port.">
+          <span><strong>The Gateway is supervised and RPC-healthy</strong><small>The managed service survives logout and <code>openclaw gateway status --require-rpc</code> succeeds.</small></span>
+          <b>High</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="The deep security audit is reviewed" data-remediation="Run openclaw security audit --deep after configuration changes and resolve every critical finding before real use.">
+          <span><strong>The deep security audit is reviewed</strong><small><code>openclaw security audit --deep</code> has no unresolved critical finding.</small></span>
+          <b>High</b>
+        </label>
+        <label class="preflight-check">
+          <input type="checkbox" data-title="Rollback or rebuild is proven" data-remediation="Record the current version, configuration backup, credential-rotation list, and a tested snapshot or clean rebuild path.">
+          <span><strong>Rollback or rebuild is proven</strong><small>A known-good version, private backup, credential rotation list, and tested recovery path exist.</small></span>
+          <b>High</b>
+        </label>
+      </fieldset>
+
+      <details class="command-reference">
+        <summary>Safe verification commands</summary>
+        <pre class="code-sample"><code>openclaw --version
+openclaw config get gateway.bind
+openclaw config get gateway.auth.mode
+openclaw gateway status --require-rpc
+openclaw channels status --probe
+openclaw security audit --deep
+ss -lntup</code></pre>
+        <p>Do not print or share secret values. Recheck the <a href="https://docs.openclaw.ai/gateway/security" rel="noopener">official security documentation</a> before changing exposure or access.</p>
+      </details>
+    </form>
+
+    <aside class="preflight-result" aria-labelledby="result-title">
+      <p class="result-kicker">Current result</p>
+      <div class="result-score"><strong id="verified-count">0</strong><span>/ 12 verified</span></div>
+      <div class="result-progress" aria-hidden="true"><span id="result-progress-bar"></span></div>
+      <h2 id="result-title" aria-live="polite">Stop: close critical exposure gaps</h2>
+      <p id="result-summary">Five critical controls are unverified. Do not connect real accounts or data yet.</p>
+      <div id="critical-warning" class="critical-warning">Critical exposure controls remain open.</div>
+
+      <div class="remediation-block">
+        <h3>Remediation list</h3>
+        <ol id="remediation-list"></ol>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="download-result" class="button primary">Download result</button>
+        <button type="button" id="copy-result" class="button">Copy list</button>
+        <button type="reset" form="openclaw-preflight-form" class="text-command">Reset checks</button>
+      </div>
+      <p id="result-action-status" class="action-status" aria-live="polite"></p>
+
+      <div class="paid-next-step">
+        <p class="result-kicker">Need the operating packet?</p>
+        <h3>Get the editable deployment and recovery kit.</h3>
+        <p>Thirteen files covering deployment, security, service supervision, acceptance, rollback, incidents, inventory, and change control.</p>
+        <a class="button primary full" href="https://whop.com/joined/tinyops-studio-llc/products/openclaw-vps-deployment-kit/" rel="noopener">Get the $29 Kit</a>
+        <a class="button full" href="https://whop.com/joined/tinyops-studio-llc/products/openclaw-vps-agent-host-setup/" rel="noopener">Buy the $450 Setup</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="preflight-boundary" aria-labelledby="boundary-title">
+    <p class="eyebrow">Boundary</p>
+    <h2 id="boundary-title">A conservative preflight, not a security certification.</h2>
+    <p>This tool stores no answers and does not inspect your host. It helps one trusted operator identify common gaps; it is not a formal security audit, penetration test, compliance review, warranty, or guarantee. OpenClaw changes quickly. Verify commands and configuration against current official documentation.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div><strong>TinyOps Studio</strong><p>Small workflow fixes with clear operator notes.</p></div>
+  <nav aria-label="Footer">
+    <a href="https://tinyopsstudio.com/services">Services</a>
+    <a href="https://tinyopsstudio.com/support">Support</a>
+    <a href="https://tinyopsstudio.com/privacy">Privacy</a>
+  </nav>
+</footer>
+</body>
+</html>
