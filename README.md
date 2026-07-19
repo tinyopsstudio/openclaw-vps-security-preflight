@@ -6,6 +6,16 @@ A free, browser-only checklist for reviewing 12 exposure and recovery controls b
 
 ![Completed OpenClaw VPS Security Preflight](docs/preflight-complete.png)
 
+## Install as an OpenClaw Skill
+
+Install the reviewed release from [ClawHub](https://clawhub.ai/tinyopsstudio/skills/vps-security-preflight):
+
+```bash
+openclaw skills install @tinyopsstudio/vps-security-preflight
+```
+
+The skill bundles the same read-only Linux audit script and guides an operator through safe execution, interpretation, and remediation planning.
+
 ## What It Checks
 
 - Loopback or private-network Gateway exposure
