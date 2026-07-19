@@ -31,6 +31,18 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+## Optional Linux CLI Audit
+
+The repository also includes a read-only host audit for Linux VPS operators. It checks the local Gateway listener and authentication mode, supervised startup, firewall detection, effective SSH policy, fail2ban, automatic security updates, time synchronization, and the official OpenClaw security-audit command.
+
+```bash
+./scripts/openclaw-vps-preflight.sh
+```
+
+Use `--strict` in an acceptance check, or `--show-audit` to display the current official deep security-audit output. The script does not change configuration, install packages, write files, or upload host data. It deliberately leaves backup freshness, restore testing, provider spend limits, and rollback evidence for manual verification.
+
+Do not paste raw audit output into a public issue without reviewing it for host-specific details.
+
 ## Scope
 
 This is a conservative preflight for one trusted operator. It is not a formal security audit, penetration test, certification, warranty, or guarantee. OpenClaw changes quickly, so verify commands and configuration against the [current official security documentation](https://docs.openclaw.ai/gateway/security).
