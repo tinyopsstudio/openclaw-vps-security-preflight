@@ -4,10 +4,16 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 SCRIPT="$ROOT/scripts/openclaw-vps-preflight.sh"
+SKILL_SCRIPT="$ROOT/skills/openclaw-vps-security-preflight/scripts/openclaw-vps-preflight.sh"
 TMP_DIR=$(mktemp -d)
 MOCK_BIN="$TMP_DIR/bin"
 trap 'rm -rf "$TMP_DIR"' EXIT
 mkdir -p "$MOCK_BIN"
+
+if ! cmp -s "$SCRIPT" "$SKILL_SCRIPT"; then
+  printf 'Bundled ClawHub audit script is out of sync.\n' >&2
+  exit 1
+fi
 
 cat >"$MOCK_BIN/uname" <<'EOF'
 #!/usr/bin/env bash
